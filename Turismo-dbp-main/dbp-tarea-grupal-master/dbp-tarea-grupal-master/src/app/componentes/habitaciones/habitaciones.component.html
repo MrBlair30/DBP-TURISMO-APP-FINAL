@@ -1,0 +1,61 @@
+<div class="container">
+  <h2 class="title">Habitaciones Disponibles</h2>
+
+  <button class="reload-button" (click)="obtenerHabitaciones()">Recargar</button>
+
+  <div *ngIf="cargando" class="loading">Cargando habitaciones...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div class="habitaciones" *ngIf="habitaciones.length > 0">
+    <div class="habitacion" *ngFor="let hab of habitaciones">
+      <h3 class="habitacion-title">{{ hab.nombre_hotel }} - Hab. {{ hab.num_hab }}</h3>
+      <p><strong>Lugar:</strong> {{ hab.lugar.nombre }}</p>
+      <p><strong>Capacidad:</strong> {{ hab.capacidad }} personas</p>
+      <p><strong>Precio:</strong> ${{ hab.precio }}</p>
+      <p class="descripcion">{{ hab.descripcion }}</p>
+    <button class="agendar-btn" (click)="agendarHabitacion(hab)">Agendar habitación</button>
+    </div>
+  </div>
+
+  <!-- Modal para agendar habitación -->
+  <div class="modal" *ngIf="mostrarFormulario">
+    <div class="modal-content">
+      <span class="close" (click)="cerrarFormulario()">&times;</span>
+      <h2>Agendar habitación</h2>
+      <form (ngSubmit)="enviarFormulario()" #formAgendar="ngForm">
+        <div>
+          <label>Nombre:</label>
+          <input type="text" [(ngModel)]="formulario.nombre" name="nombre" required>
+        </div>
+        <div>
+          <label>Email:</label>
+          <input type="email" [(ngModel)]="formulario.email" name="email" required>
+        </div>
+        <div>
+          <label>Teléfono:</label>
+          <input type="text" [(ngModel)]="formulario.telefono" name="telefono" required>
+        </div>
+        <div>
+          <label>Fecha de entrada:</label>
+          <input type="date" [(ngModel)]="formulario.fechaEntrada" name="fechaEntrada" required>
+        </div>
+        <div>
+          <label>Fecha de salida:</label>
+          <input type="date" [(ngModel)]="formulario.fechaSalida" name="fechaSalida" required>
+        </div>
+        <div>
+          <label>Personas:</label>
+          <input type="number" [(ngModel)]="formulario.personas" name="personas" min="1" required>
+        </div>
+        <div>
+          <label>Comentarios:</label>
+          <textarea [(ngModel)]="formulario.comentarios" name="comentarios"></textarea>
+        </div>
+        <button type="submit">Agendar</button>
+      </form>
+    </div>
+  </div>
+
+  <p *ngIf="!cargando && habitaciones.length === 0" class="no-data">No hay habitaciones disponibles.</p>
+</div>
+

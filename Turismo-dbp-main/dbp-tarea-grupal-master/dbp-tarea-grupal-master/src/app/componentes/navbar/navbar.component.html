@@ -1,0 +1,17 @@
+<nav>
+    <ul>
+      <li style="padding-left: 10px;"><a routerLink="/" routerLinkActive="active">Inicio</a></li>
+      <li><a routerLink="/explorar" routerLinkActive="active">Explorar lugares</a></li>
+      <li><a routerLink="/acerca" routerLinkActive="active">Acerca de nosotros</a></li>
+    </ul>
+      <div class="navbar-auth" style="padding-left: 10px;">
+        <ng-container *ngIf="!usuario; else usuarioInfo">
+          <button routerLink="/login" class="navbar-btn">Iniciar sesión</button>
+          <button routerLink="/register" class="navbar-btn">Registrarse</button>
+        </ng-container>
+        <ng-template #usuarioInfo>
+          <span class="navbar-user">{{ usuario.nombre }} {{ usuario.apellido }}</span>
+          <button class="navbar-btn" (click)="logout()">Cerrar sesión</button>
+        </ng-template>
+      </div>
+  </nav>

@@ -1,0 +1,27 @@
+<div class="auth-container">
+  <h2>Registro</h2>
+  <form (ngSubmit)="register()">
+    <div>
+      <label>Nombre:</label>
+      <input type="text" [(ngModel)]="nombre" name="nombre" required>
+    </div>
+    <div>
+      <label>Apellido:</label>
+      <input type="text" [(ngModel)]="apellido" name="apellido" required>
+    </div>
+    <div>
+      <label>Cédula:</label>
+      <input type="text" [(ngModel)]="cedula" name="cedula" required>
+    </div>
+    <div>
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="email" name="email" required>
+    </div>
+    <div>
+      <label>Teléfono:</label>
+      <input type="text" [(ngModel)]="telefono" name="telefono" required>
+    </div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    <button type="submit">Registrarse</button>
+  </form>
+</div>

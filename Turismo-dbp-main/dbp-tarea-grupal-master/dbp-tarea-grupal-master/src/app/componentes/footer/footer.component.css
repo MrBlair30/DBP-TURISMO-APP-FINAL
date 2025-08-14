@@ -1,0 +1,21 @@
+
+/* Footer fijo abajo */
+footer {
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	width: 100vw;
+	background: #222;
+	color: #fff;
+	text-align: center;
+	padding: 12px 0;
+	z-index: 100;
+	box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+	height: 48px;
+}
+
+/* Espacio para el footer en el body principal */
+.footer-space {
+	height: 48px;
+	width: 100%;
+}
